@@ -1,0 +1,12 @@
+{
+  "name": "agentic-automation-recorder",
+  "private": true,
+  "scripts": {
+    "test:recordings": "playwright test",
+    "test:recordings:ui": "playwright test --ui",
+    "install:browsers": "playwright install"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0"
+  }
+}

@@ -6,7 +6,7 @@ public record FrameworkConfig(String browserName, boolean headless, String baseU
     public static FrameworkConfig load() {
         return new FrameworkConfig(
                 setting("browser", "BROWSER", "chromium").toLowerCase(Locale.ROOT),
-                booleanSetting("headless", "HEADLESS", "true"),
+                booleanSetting("headless", "HEADLESS", "false"),
                 setting("baseUrl", "BASE_URL", "")
         );
     }

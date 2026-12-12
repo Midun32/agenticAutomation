@@ -11,8 +11,10 @@ created with VS Code's Testing view and **Record new**.
 
 ## Workflow
 
-1. Find the recorded `.spec.ts` file in the workspace. If the user has not identified
-   the recording and there are multiple candidates, ask which file to use.
+1. Find the recorded `.spec.ts` file under `recordings/`. If the user has not
+   identified the recording and there are multiple candidates, ask which file to use.
+   Ignore `recordings/recording.spec.ts` unless the user specifically asks to convert
+   that starter recording.
 2. Read the recording and identify its ordered locators, navigation, and user actions.
    Preserve the recorded order and values. Do not invent actions or claim a recording
    proves behavior it does not assert.
@@ -39,6 +41,9 @@ created with VS Code's Testing view and **Record new**.
 ## Project conventions
 
 - Use Java 17, JUnit 5, and Playwright Java.
+- The repository also contains a small Playwright Test project under `recordings/`
+  for VS Code's Playwright **Record new** workflow. These TypeScript tests are
+  recordings/input only; the generated executable scenarios belong in Java.
 - Use `page` from `BaseTest`; browser selection and lifecycle are already managed
   by the base class.
 - Keep generated test classes in package `com.agenticautomation.tests`.
