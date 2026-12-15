@@ -1,0 +1,33 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://www.qapractice.com/practice-crud-dashboard');
+  await page.getByTestId('crud-add').click();
+  await page.getByTestId('crud-name').click();
+  await page.getByTestId('crud-name').press('CapsLock');
+  await page.getByTestId('crud-name').fill('D');
+  await page.getByTestId('crud-name').press('CapsLock');
+  await page.getByTestId('crud-name').fill('Desk ');
+  await page.getByTestId('crud-name').press('CapsLock');
+  await page.getByTestId('crud-name').fill('Desk O');
+  await page.getByTestId('crud-name').press('CapsLock');
+  await page.getByTestId('crud-name').fill('Desk Organizer ');
+  await page.getByTestId('crud-name').press('CapsLock');
+  await page.getByTestId('crud-name').fill('Desk Organizer T');
+  await page.getByTestId('crud-name').press('CapsLock');
+  await page.getByTestId('crud-name').fill('Desk Organizer Tray');
+  await page.getByTestId('crud-sku').click();
+  await page.getByTestId('crud-sku').press('CapsLock');
+  await page.getByTestId('crud-sku').fill('OFF-2006');
+  await page.getByTestId('crud-category').selectOption('Office');
+  await page.getByTestId('crud-price').click();
+  await page.getByTestId('crud-price').fill('15.50');
+  await page.getByTestId('crud-stock').click();
+  await page.getByTestId('crud-stock').fill('40');
+  await page.getByTestId('crud-release-date').fill('2025-03-01');
+  await page.getByRole('dialog', { name: 'Add product' }).click();
+  await page.getByTestId('crud-save').click();
+  await page.getByRole('cell', { name: 'Desk Organizer Tray', exact: true }).click();
+  await page.getByTestId('crud-count').click();
+  await page.getByTestId('crud-stat-value').click();
+});
